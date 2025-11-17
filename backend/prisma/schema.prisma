@@ -13,8 +13,126 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+model Candidate {
+  id           Int                        @id @default(autoincrement())
+  name         String
+  surname      String
+  email        String                     @unique
+  phone        String?
+  statusId     Int
+  status       Status                     @relation(fields: [statusId], references: [id])
+  stateId      Int?
+  state        State?                     @relation(fields: [stateId], references: [id])
+  sourceId     Int?
+  source       Source?                    @relation(fields: [sourceId], references: [id])
+  cvFilePath   String
+  deleted      Boolean                    @default(false)
+  createdAt    DateTime                   @default(now())
+  updatedAt    DateTime                   @updatedAt
+
+  workExperiences Candidate_WorkExperience[]
+  knowledges       Candidate_Knowledge[]
+  skills           Candidate_Skill[]
+  achievements     Candidate_Achievement[]
+}
+
+model Candidate_WorkExperience {
+  id          Int      @id @default(autoincrement())
+  candidateId Int
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  companyId   Int
+  company     Company   @relation(fields: [companyId], references: [id])
+  positionId  Int
+  position    Position  @relation(fields: [positionId], references: [id])
+  startDate   DateTime
+  endDate     DateTime
+}
+
+model Candidate_Knowledge {
+  id          Int      @id @default(autoincrement())
+  candidateId Int
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  schoolId    Int
+  school      School    @relation(fields: [schoolId], references: [id])
+  degreeId    Int
+  degree      Degree    @relation(fields: [degreeId], references: [id])
+  startDate   DateTime
+  endDate     DateTime
+}
+
+model Candidate_Skill {
+  id          Int      @id @default(autoincrement())
+  candidateId Int
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  skillId     Int
+  skill       Skill     @relation(fields: [skillId], references: [id])
+  level       Int
+}
+
+model Candidate_Achievement {
+  id          Int      @id @default(autoincrement())
+  candidateId Int
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+  companyId   Int
+  company     Company   @relation(fields: [companyId], references: [id])
+  date        DateTime
+  achievement String
+}
+
+model Country {
   id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
+  name  String
+  code  String?
+  states State[]
+}
+
+model State {
+  id        Int     @id @default(autoincrement())
+  name      String
+  countryId Int
+  country   Country @relation(fields: [countryId], references: [id])
+  candidates Candidate[]
+}
+
+model Source {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  candidates Candidate[]
+}
+
+model Status {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  candidates Candidate[]
+}
+
+model Company {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  workExperiences Candidate_WorkExperience[]
+  achievements     Candidate_Achievement[]
+}
+
+model Position {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  workExperiences Candidate_WorkExperience[]
+}
+
+model School {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  knowledges Candidate_Knowledge[]
+}
+
+model Degree {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  knowledges Candidate_Knowledge[]
+}
+
+model Skill {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  candidateSkills Candidate_Skill[]
 }

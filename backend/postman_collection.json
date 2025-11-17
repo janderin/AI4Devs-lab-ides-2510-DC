@@ -1,0 +1,132 @@
+{
+  "info": {
+    "_postman_id": "ats-api-collection",
+    "name": "ATS API - Candidates",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección Postman con los endpoints principales del backend ATS"
+  },
+  "item": [
+    {
+      "name": "Get Candidates",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/candidates?page=1&pageSize=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "candidates"
+          ],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "pageSize", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Candidate by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/candidates/1", "host": ["{{baseUrl}}"], "path": ["candidates","1"] }
+      }
+    },
+    {
+      "name": "Create Candidate (multipart/form-data)",
+      "request": {
+        "description": "Multipart/form-data example. When sending nested arrays use valid JSON strings for fields like workExperiences: -F 'workExperiences=[{"\\"company\\":\\"Acme\\",...}]' (Bash). Alternatively use the JSON endpoint POST /candidates/json (no file).",
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "name", "value": "Juan", "type": "text" },
+            { "key": "surname", "value": "Pérez", "type": "text" },
+            { "key": "email", "value": "juan.perez@example.com", "type": "text" },
+            { "key": "statusId", "value": "1", "type": "text" },
+            { "key": "cv", "type": "file", "src": "" },
+            { "key": "workExperiences", "value": "[{\"company\":\"Acme\",\"position\":\"Dev\",\"startDate\":\"2019-01-01\",\"endDate\":\"2021-01-01\"}]", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{baseUrl}}/candidates", "host": ["{{baseUrl}}"], "path": ["candidates"] }
+      }
+    },
+    {
+      "name": "Create Candidate (application/json)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Juan\",\n  \"surname\": \"Pérez\",\n  \"email\": \"juan.perez@example.com\",\n  \"statusId\": 1,\n  \"workExperiences\": [{\"company\":\"Acme\",\"position\":\"Dev\",\"startDate\":\"2019-01-01\",\"endDate\":\"2021-01-01\"}]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/candidates/json", "host": ["{{baseUrl}}"], "path": ["candidates","json"] }
+      }
+    },
+    {
+      "name": "Upload CV for Candidate",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [ { "key": "cv", "type": "file", "src": "" } ]
+        },
+        "url": { "raw": "{{baseUrl}}/candidates/:id/upload-cv", "host": ["{{baseUrl}}"], "path": ["candidates",":id","upload-cv"] }
+      }
+    },
+    {
+      "name": "Update Candidate (multipart/form-data)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": { "mode": "formdata", "formdata": [ { "key": "name", "value": "Juan Edited", "type": "text" }, { "key": "cv", "type": "file", "src": "" } ] },
+        "url": { "raw": "{{baseUrl}}/candidates/1", "host": ["{{baseUrl}}"], "path": ["candidates","1"] }
+      }
+    },
+    {
+      "name": "Delete Candidate (soft)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/candidates/1", "host": ["{{baseUrl}}"], "path": ["candidates","1"] }
+      }
+    },
+    {
+      "name": "Restore Candidate",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/candidates/1/restore", "host": ["{{baseUrl}}"], "path": ["candidates","1","restore"] }
+      }
+    },
+    {
+      "name": "List Statuses",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/aux/statuses", "host": ["{{baseUrl}}"], "path": ["aux","statuses"] } }
+    },
+    {
+      "name": "Search Companies",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/aux/companies?q=Acme", "host": ["{{baseUrl}}"], "path": ["aux","companies"], "query": [ { "key": "q", "value": "Acme" } ] } }
+    },
+    {
+      "name": "Create Company",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Acme\" }", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/aux/companies", "host": ["{{baseUrl}}"], "path": ["aux","companies"] }
+      }
+    },
+    {
+      "name": "Search States",
+      "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/aux/states?q=Madrid", "host": ["{{baseUrl}}"], "path": ["aux","states"], "query": [ { "key": "q", "value": "Madrid" } ] } }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3010/api" }
+  ]
+}

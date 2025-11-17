@@ -1,0 +1,37 @@
+/* Minimal Lovable-inspired theme for the frontend */
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#2563eb;
+  --danger:#dc2626;
+  --border:#e6e9ef;
+  --radius:8px;
+}
+html,body,#root{height:100%;}
+body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:#111827}
+.lovable-container{max-width:1100px;margin:20px auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,24,40,0.03)}
+.card-header{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-content{padding:16px}
+.title{font-size:1.25rem;font-weight:600}
+.toolbar{display:flex;gap:8px;align-items:center}
+.btn{padding:8px 12px;border-radius:6px;border:none;background:var(--primary);color:white;cursor:pointer}
+.btn.secondary{background:#eef2ff;color:var(--primary);border:1px solid rgba(37,99,235,0.12)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn.icon{padding:6px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center}
+.search-input{padding:8px 12px;border:1px solid var(--border);border-radius:6px;width:100%}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid #f1f5f9}
+.table th{font-weight:600;color:var(--muted);font-size:0.9rem}
+.badge{display:inline-block;padding:6px 8px;border-radius:999px;background:#f3f4f6;color:var(--muted);font-size:0.85rem}
+.pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+.modal{position:fixed;left:20px;right:20px;top:40px;bottom:40px;background:var(--card);border-radius:10px;box-shadow:0 10px 30px rgba(2,6,23,0.2);overflow:auto;padding:18px;border:1px solid var(--border)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.input{padding:8px;border:1px solid var(--border);border-radius:6px}
+.section{border:1px dashed var(--border);padding:12px;border-radius:8px;background:#fbfdff}
+.section h4{margin:0 0 8px 0}
+.muted{color:var(--muted);font-size:0.9rem}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.danger{background:var(--danger);color:white}
