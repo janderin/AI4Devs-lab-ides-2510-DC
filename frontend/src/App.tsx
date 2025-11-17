@@ -1,24 +1,27 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import './lovable.css';
+import CandidateList from './components/CandidateList';
+import { Routes, Route, Link } from 'react-router-dom';
+import CandidateForm from './components/CandidateForm';
+import { useTranslation } from './i18n';
 
 function App() {
+  const { t } = useTranslation();
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header style={{ padding: 12, borderBottom: '1px solid #ddd' }}>
+        <nav>
+          <Link to="/">{t('title')}</Link>
+        </nav>
       </header>
+      <main style={{ padding: 20 }}>
+        <Routes>
+          <Route path="/" element={<CandidateList />} />
+          <Route path="/candidates/new" element={<CandidateForm onSaved={undefined} onClose={undefined} />} />
+          <Route path="/candidates/:id/edit" element={<CandidateForm onSaved={undefined} onClose={undefined} />} />
+        </Routes>
+      </main>
     </div>
   );
 }
